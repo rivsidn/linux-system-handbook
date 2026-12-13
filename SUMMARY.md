@@ -167,8 +167,6 @@
   - [包管理](tools/emacs/包管理.md)
   - [打字练习](tools/emacs/打字练习.md)
   - [阅读内核源码](tools/emacs/阅读内核源码.md)
-  - [整理markdown](tools/emacs/整理markdown.md)
-  - [其他特性](tools/emacs/其他特性.md)
   - [markdown-mode使用](tools/emacs/markdown-mode使用.md)
 
 #### org-mode
@@ -178,9 +176,8 @@
   - [org-mode使用](tools/emacs/org-mode/org-mode使用.md)
   - [org-mode表格](tools/emacs/org-mode/org-mode表格.md)
   - [org-mode超链接](tools/emacs/org-mode/org-mode超链接.md)
-  - [org-mode_TODO条目](tools/emacs/org-mode/org-mode_TODO条目.md)
+  - [org-mode-TODO条目](tools/emacs/org-mode/org-mode_TODO条目.md)
   - [org-mode工作计时](tools/emacs/org-mode/org-mode工作计时.md)
-
   - [整理工作笔记](tools/emacs/org-mode/整理工作笔记.md)
   - [整理代码笔记](tools/emacs/org-mode/整理代码笔记.md)
 
