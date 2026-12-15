@@ -17,6 +17,13 @@ sudo apt install emacs
 | Client   | 客户端模式，类似图形界面(配合daemon使用) |
 
 
+## 外观设置
+
+```elisp
+;; 设置背景颜色
+(load-theme 'tango-dark t)
+```
+
 ## mode-line 说明
 
 ```bash
