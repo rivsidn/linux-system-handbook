@@ -157,18 +157,7 @@
 
 ### emacs
 
-- [emacs](tools/emacs/README.md)
-  - [基础功能](tools/emacs/基础功能/README.md)
-    - [帮助查询](tools/emacs/基础功能/帮助查询.md)
-    - [文件管理](tools/emacs/基础功能/文件管理.md)
-    - [窗口管理](tools/emacs/基础功能/窗口管理.md)
-  - [常用快捷键](tools/emacs/常用快捷键.md)
-  - [常用功能](tools/emacs/常用功能.md)
-  - [包管理](tools/emacs/包管理.md)
-  - [打字练习](tools/emacs/打字练习.md)
-  - [阅读内核源码](tools/emacs/阅读内核源码.md)
-  - [markdown-mode使用](tools/emacs/markdown-mode使用.md)
-  - [复制粘贴](tools/emacs/复制粘贴.md)
+- [emacs](tools/emacs/SUMMARY.md)
 
 #### org-mode
 
