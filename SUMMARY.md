@@ -159,18 +159,6 @@
 
 - [emacs](tools/emacs/SUMMARY.md)
 
-#### org-mode
-
-- [org-mode](tools/emacs/org-mode/README.md)
-  - [org-mode常用快捷键](tools/emacs/org-mode/org-mode常用快捷键.md)
-  - [org-mode使用](tools/emacs/org-mode/org-mode使用.md)
-  - [org-mode表格](tools/emacs/org-mode/org-mode表格.md)
-  - [org-mode超链接](tools/emacs/org-mode/org-mode超链接.md)
-  - [org-mode-TODO条目](tools/emacs/org-mode/org-mode_TODO条目.md)
-  - [org-mode工作计时](tools/emacs/org-mode/org-mode工作计时.md)
-  - [整理工作笔记](tools/emacs/org-mode/整理工作笔记.md)
-  - [整理代码笔记](tools/emacs/org-mode/整理代码笔记.md)
-
 ### gitlab
 
 - [gitlab](tools/gitlab/README.md)
