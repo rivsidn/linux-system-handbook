@@ -168,6 +168,7 @@
   - [打字练习](tools/emacs/打字练习.md)
   - [阅读内核源码](tools/emacs/阅读内核源码.md)
   - [markdown-mode使用](tools/emacs/markdown-mode使用.md)
+  - [复制粘贴](tools/emacs/复制粘贴.md)
 
 #### org-mode
 
