@@ -4,14 +4,14 @@ Treemacs 是第三方 Emacs 包，包名为 `treemacs`，可以用目录树浏�
 
 启用 MELPA 后，运行 `M-x package-refresh-contents RET`，再用 `M-x package-install RET treemacs RET` 安装。
 
-| 命令                     | 快捷键                | 操作                     |
-|--------------------------|-----------------------|--------------------------|
-| `treemacs`               |                       | 显示或隐藏目录树         |
-| `treemacs-select-window` |                       | 把焦点移到目录树         |
-| `treemacs-TAB-action`    | `TAB`                 | 展开或折叠光标所在的目录 |
-| `treemacs-RET-action`    | `RET`                 | 打开选中的文件           |
-| `treemacs-root-down`     | `M-L`（Alt+Shift+L）   | 把选中的目录设为根目录   |
-| `treemacs-root-up`       | `M-H`（Alt+Shift+H）   | 把根目录切到上一级       |
+| 命令                     | 快捷键               | 操作                     |
+|--------------------------|----------------------|--------------------------|
+| `treemacs`               |                      | 显示或隐藏目录树         |
+| `treemacs-select-window` |                      | 把焦点移到目录树         |
+| `treemacs-TAB-action`    | `TAB`                | 展开或折叠光标所在的目录 |
+| `treemacs-RET-action`    | `RET`                | 打开选中的文件           |
+| `treemacs-root-down`     | `M-L`（Alt+Shift+L） | 把选中的目录设为根目录   |
+| `treemacs-root-up`       | `M-H`（Alt+Shift+H） | 把根目录切到上一级       |
 
 切换根目录时，先把焦点移到目录树。切换根目录的两个命令要求当前 Treemacs 工作区只有一个项目。首次打开空工作区时，Treemacs 会提示选择一个目录。
 
