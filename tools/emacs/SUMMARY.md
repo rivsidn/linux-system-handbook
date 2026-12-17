@@ -21,9 +21,10 @@
 - [打字练习](打字练习.md)
 - [阅读内核源码](阅读内核源码.md)
 
-## markdown-mode
+## 第三方插件
 
 - [markdown-mode使用](markdown-mode使用.md)
+- [Treemacs 使用](treemacs使用.md)
 
 ## org-mode
 
