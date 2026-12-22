@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="806" height="344" viewBox="0 0 806 344"
+     role="img" aria-labelledby="title description" xml:lang="zh-CN">
+  <title id="title">Treemacs 的工作区、项目和根目录</title>
+  <desc id="description">Treemacs 中有工作和个人两个工作区。工作包含 API 和前端项目，个人包含笔记和练习项目。每个项目指向一个根目录。</desc>
+  <rect width="806" height="344" fill="#ffffff"/>
+  <g fill="none" stroke="#64748b" stroke-width="1.5">
+    <path d="M160 172H192M224 86H192V258H224"/>
+    <path d="M370 86H403M436 48H403V124H436"/>
+    <path d="M370 258H403M436 220H403V296H436"/>
+    <path d="M568 48H624m-5-4 5 4-5 4M568 124H624m-5-4 5 4-5 4
+             M568 220H624m-5-4 5 4-5 4M568 296H624m-5-4 5 4-5 4"/>
+  </g>
+  <rect x="24" y="150" width="136" height="44" rx="8" fill="#f1f5f9" stroke="#94a3b8"/>
+  <g fill="#eff6ff" stroke="#93b8df">
+    <rect x="224" y="62" width="146" height="48" rx="8"/>
+    <rect x="224" y="234" width="146" height="48" rx="8"/>
+  </g>
+  <g fill="#ecfdf5" stroke="#87c7b1">
+    <rect x="436" y="24" width="132" height="48" rx="8"/>
+    <rect x="436" y="100" width="132" height="48" rx="8"/>
+    <rect x="436" y="196" width="132" height="48" rx="8"/>
+    <rect x="436" y="272" width="132" height="48" rx="8"/>
+  </g>
+  <g fill="#f8fafc" stroke="#a9b5c3">
+    <rect x="630" y="24" width="152" height="48" rx="8"/>
+    <rect x="630" y="100" width="152" height="48" rx="8"/>
+    <rect x="630" y="196" width="152" height="48" rx="8"/>
+    <rect x="630" y="272" width="152" height="48" rx="8"/>
+  </g>
+  <g font-family="system-ui, 'Noto Sans CJK SC', sans-serif" text-anchor="middle" fill="#172334">
+    <g font-size="16" font-weight="600">
+      <text x="92" y="178">Treemacs</text>
+      <text x="297" y="83">工作</text>
+      <text x="297" y="255">个人</text>
+      <text x="502" y="45">API</text>
+      <text x="502" y="121">前端</text>
+      <text x="502" y="217">笔记</text>
+      <text x="502" y="293">练习</text>
+    </g>
+    <g font-size="12" fill="#475569">
+      <text x="297" y="100">Workspace</text>
+      <text x="297" y="272">Workspace</text>
+      <text x="502" y="62">Project</text>
+      <text x="502" y="138">Project</text>
+      <text x="502" y="234">Project</text>
+      <text x="502" y="310">Project</text>
+      <text x="706" y="62">根目录</text>
+      <text x="706" y="138">根目录</text>
+      <text x="706" y="234">根目录</text>
+      <text x="706" y="310">根目录</text>
+    </g>
+    <g font-family="monospace" font-size="14">
+      <text x="706" y="45">~/src/api/</text>
+      <text x="706" y="121">~/src/web/</text>
+      <text x="706" y="217">~/notes/</text>
+      <text x="706" y="293">~/practice/</text>
+    </g>
+  </g>
+</svg>

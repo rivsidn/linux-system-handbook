@@ -112,15 +112,15 @@
 
 ## 代码块与预览
 
-| 命令                             | 快捷键      | 操作              |
-|----------------------------------|-------------|-------------------|
-| `markdown-insert-gfm-code-block` | `C-c C-s C` | 插入 GFM 代码块   |
-| `markdown-edit-code-block`       | `C-c '`     | 编辑当前代码块    |
-| `markdown-preview`               | `C-c C-c p` | 预览 Markdown     |
-| `markdown-export`                | `C-c C-c e` | 导出 Markdown     |
-| `markdown-export-and-preview`    | `C-c C-c v` | 导出并预览        |
-| `markdown-open`                  | `C-c C-c o` | 打开导出后的文件  |
-| `markdown-live-preview-mode`     | `C-c C-c l` | 切换 live preview |
+| 命令                             | 快捷键      | 操作                     |
+|----------------------------------|-------------|--------------------------|
+| `markdown-insert-gfm-code-block` | `C-c C-s C` | 插入 GFM 代码块          |
+| `markdown-edit-code-block`       | `C-c '`     | 编辑当前代码块           |
+| `markdown-preview`               | `C-c C-c p` | 开启、关闭 Markdown 预览 |
+| `markdown-export`                | `C-c C-c e` | 导出 Markdown            |
+| `markdown-export-and-preview`    | `C-c C-c v` | 导出并预览               |
+| `markdown-open`                  | `C-c C-c o` | 打开导出后的文件         |
+| `markdown-live-preview-mode`     | `C-c C-c l` | 切换 live preview        |
 
 
 ## 显示切换
