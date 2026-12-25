@@ -26,6 +26,7 @@ Treemacs 是第三方 Emacs 包，包名为 `treemacs`，可以用目录树浏�
 | 命令                                | 快捷键      | 操作                             |
 |-------------------------------------|-------------|----------------------------------|
 | `treemacs-create-workspace`         | `C-c C-w a` | 输入名称并创建工作区             |
+| `treemacs-remove-workspace`         | `C-c C-w d` | 选择并删除工作区                 |
 | `treemacs-switch-workspace`         | `C-c C-w s` | 为当前 frame 选择工作区          |
 | `treemacs-edit-workspaces`          | `C-c C-w e` | 查看和编辑所有工作区及其中的项目 |
 | `treemacs-add-project-to-workspace` | `C-c C-p a` | 添加目录到当前工作区             |
