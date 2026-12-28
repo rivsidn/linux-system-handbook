@@ -25,6 +25,7 @@
 
 - [markdown-mode使用](markdown-mode使用.md)
 - [Treemacs 使用](treemacs使用.md)
+- [agent-shell使用](agent-shell使用.md)
 
 ## org-mode
 

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>在 Emacs 中使用 agent-shell</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172927;
+      --muted: #475b57;
+      --rule: #cbd9d4;
+      --accent: #006451;
+      --paper: #f7faf8;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.65 "Inter", system-ui, sans-serif;
+    }
+    main { max-width: 1050px; margin: auto; padding: 48px 28px 32px; }
+    h1, h2, h3, p, figure, pre { margin: 0; }
+    h1 { font-size: 2rem; line-height: 1.25; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1rem; }
+    header p { margin-top: 10px; color: var(--muted); }
+    section { margin-top: 32px; }
+    code, kbd { font-family: var(--mono); overflow-wrap: anywhere; }
+    kbd {
+      padding: 2px 5px;
+      background: #e6eeff;
+      color: #233d79;
+      border-radius: 4px;
+      font-size: .88em;
+    }
+    .connection {
+      margin-top: 19px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+    }
+    .node {
+      min-width: 0;
+      align-self: stretch;
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 13px 15px;
+      background: white;
+    }
+    .node:nth-of-type(3) { border-top-color: #3156a0; }
+    .node:nth-of-type(5) { border-top-color: #80530d; }
+    .node strong { display: block; }
+    .node small { display: block; color: var(--muted); }
+    .connector { color: var(--muted); text-align: center; font: 13px var(--mono); }
+    .connector b { display: block; font-size: 23px; line-height: 1.1; }
+    .vertical { display: none; }
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      padding: 0;
+      margin: 15px 0 0;
+    }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 0 0 22px 44px;
+    }
+    .steps li:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 28px;
+      bottom: 0;
+      left: 13px;
+      border-left: 1px solid var(--rule);
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 28px;
+      line-height: 28px;
+      border-radius: 50%;
+      text-align: center;
+      background: var(--accent);
+      color: white;
+      font: 14px/28px var(--mono);
+    }
+    .steps p { margin-top: 4px; color: var(--muted); }
+    pre {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 5px;
+      background: #e7efec;
+      white-space: pre-wrap;
+      font: 14px/1.55 var(--mono);
+    }
+    .demo { margin-top: 8px; }
+    figcaption { margin-top: 9px; color: var(--muted); font-size: .9rem; }
+    .emacs {
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #182327;
+      color: #f0f6f4;
+      font: 14px/1.65 var(--mono);
+    }
+    .emacs p { margin: 0; }
+    .buffer-name { background: #29383d; padding: 8px 15px; }
+    .transcript { display: grid; gap: 12px; padding: 17px 15px; }
+    .transcript strong { color: #99e2cc; }
+    .activity { color: #ffda92; }
+    .minibuffer { border-top: 1px solid #536468; padding: 8px 15px; color: #d7e3e1; }
+    footer { border-top: 1px solid var(--rule); margin-top: 28px; padding-top: 12px; }
+    footer a { color: var(--accent); margin-right: 16px; }
+    @media (max-width: 600px) {
+      main { padding: 26px 16px; }
+      h1 { font-size: 1.65rem; }
+      .connection { grid-template-columns: 1fr; gap: 6px; }
+      .connector .horizontal { display: none; }
+      .connector .vertical { display: block; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>在 Emacs 中使用 agent-shell</h1>
+      <p>以 Codex 为例，在项目缓冲区启动会话，发出任务并查看结果。</p>
+    </header>
+
+    <section aria-labelledby="connection-title">
+      <h2 id="connection-title">任务怎么传过去</h2>
+      <div class="connection">
+        <div class="node"><strong>Emacs / <code>agent-shell</code></strong><small>输入任务，查看回复和权限请求</small></div>
+        <div class="connector"><span>ACP</span><b class="horizontal" aria-hidden="true">↔</b><b class="vertical" aria-hidden="true">↕</b></div>
+        <div class="node"><strong><code>codex-acp</code></strong><small>适配器，负责转发消息</small></div>
+        <div class="connector"><b class="horizontal" aria-hidden="true">↔</b><b class="vertical" aria-hidden="true">↕</b></div>
+        <div class="node"><strong>Codex</strong><small>读取项目文件，按权限执行操作</small></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="setup-title">
+      <h2 id="setup-title">从安装到发出第一条任务</h2>
+      <ol class="steps">
+        <li>
+          <h3>在 Emacs 安装插件</h3>
+          <p>已启用 MELPA 时，依次执行下面两条命令。</p>
+          <pre><code>M-x package-refresh-contents RET
+M-x package-install RET agent-shell RET</code></pre>
+        </li>
+        <li>
+          <h3>在终端安装 Codex 适配器</h3>
+          <p>使用 npm 安装，然后确认命令可用。</p>
+          <pre><code>npm install -g @agentclientprotocol/codex-acp
+codex-acp --version</code></pre>
+          <p>在 Emacs 中用 <code>M-: (executable-find "codex-acp") RET</code> 检查它是否也能找到适配器。返回路径表示找到了。</p>
+        </li>
+        <li>
+          <h3>从项目里启动 Codex</h3>
+          <p>在 Emacs 打开项目里的文件，运行 <kbd>M-x</kbd> <code>agent-shell</code>，选择 <strong>Codex</strong>。如果出现登录提示，按提示完成认证。</p>
+        </li>
+        <li>
+          <h3>在会话缓冲区发任务</h3>
+          <p>在底部输入提示词，按 <kbd>RET</kbd> 提交。遇到权限请求时，先看它要做什么，再选允许或拒绝。</p>
+        </li>
+      </ol>
+    </section>
+
+    <figure class="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">发出任务后的 Emacs 缓冲区</h2>
+      <div class="emacs">
+        <p class="buffer-name">*Codex*</p>
+        <div class="transcript">
+          <p><strong>你</strong>　看一下这个项目，告诉我怎么运行测试。</p>
+          <p class="activity">› 读取 README.md</p>
+          <p><strong>Codex</strong>　README 里写的是在项目根目录运行 <code>make test</code>。</p>
+        </div>
+        <p class="minibuffer">你 ›</p>
+      </div>
+      <figcaption>会话示意。底部提示符可以继续输入下一条任务。</figcaption>
+    </figure>
+
+    <footer>
+      <a href="https://github.com/xenodium/agent-shell#setup">agent-shell 安装文档</a>
+      <a href="https://github.com/agentclientprotocol/codex-acp#authentication">Codex ACP 认证文档</a>
+    </footer>
+  </main>
+</body>
+</html>
